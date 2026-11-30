@@ -42,7 +42,7 @@ deckhand setup      # start at login
 
 - `deckhand setup` shows what it will change and asks first. It changes two things: it switches cmux's access mode to `automation` (one line in `~/.config/cmux/cmux.json`) and adds a login item.
 - To undo it, run `deckhand uninstall`. Removing everything is in [section 12](#12-turning-it-off-and-removing-it).
-- To look around without a keypad, run `deckhand simulate --web --demo`. It uses made-up sessions and does not touch cmux.
+- To look around without a keypad, run `deckhand simulate --web --demo`. It uses made-up sessions and does not touch cmux. From 0.2.3, open it with the address the terminal prints (the one ending in `?token=…`).
 
 ## 3. First connection
 
@@ -154,7 +154,8 @@ While the Mac app runs, a deckhand icon sits in the menu bar.
 - Status: keypad connection, cmux connection, how many sessions need an answer
 - **키패드** (Keypad): firmware version, update keypad firmware, self-test, time until sleep, LED brightness, LED breathing effect
 - **Mac 앱** (Mac app): version, check for a new version, update
-- **환경설정…** (Settings): F1 to F5 and the voice mode
+- **환경설정…** (Settings): F1 to F5 and the voice mode. From 0.2.3 the page opens with an address that works once each time you open it from the menu. If a reload does not open it, open it from the menu again
+- **도움말** (Help): opens this guide and the page for reporting a problem or a suggestion (from 0.2.3)
 - **deckhand 다시 시작** (Restart deckhand)
 - **deckhand 끝내기** (Quit deckhand): off for now; it starts again at the next login ([section 12](#12-turning-it-off-and-removing-it))
 
