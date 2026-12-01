@@ -142,6 +142,12 @@ The defaults:
 
 To change them, open **환경설정…** (Settings) from the deckhand icon in the menu bar.
 
+![Settings](images/screen-settings.png)
+
+- From 0.2.5 a drawing of the keypad sits at the top. Press the key you want to change and its settings open below. The bright keys (F1 to F5, 확인 Approve, 취소 Reject) can be changed; press a faded key, the screen or the knob to see what it does.
+- **커버 색** (Cover colour) above the drawing matches the drawing to your case: pick one of six colours, or any colour with **직접 고르기** (Pick). It is saved at once.
+- **cmux를 맨 앞으로** (Bring cmux to the front): brings cmux to the front even when another app is in front, and shows the session you were on with the keypad (from 0.2.4).
+
 - **Send keys**: tick ⌃ Control, ⌥ Option, ⇧ Shift or ⌘ Command, pick a key and press **넣기** (Add) to get a combination such as `cmd+shift+k`, shown below as ⌘⇧K. Add several to send them one after another. F1 to F12, and digits or symbols with a modifier, are not taken by cmux, so they are not saved.
 - **Mac key (volume, play, brightness)**: volume up/down, mute, play/pause, next/previous track, screen brighter/dimmer. The keypad presses it like the Mac keyboard's own key (from 0.2.0b2).
 - **Mac shortcut (keypad presses it as a keyboard)**: the keypad presses the combination like a real keyboard. Mac-wide shortcuts (for example `ctrl+option+cmd+.` or `cmd+space`), F keys, and digits or symbols with modifiers all work. It goes to the app in front, not to a session (from 0.2.1).
@@ -155,7 +161,7 @@ While the Mac app runs, a deckhand icon sits in the menu bar.
 - **키패드** (Keypad): firmware version, update keypad firmware, self-test, time until sleep, LED brightness, LED breathing effect
 - **Mac 앱** (Mac app): version, check for a new version, update
 - **환경설정…** (Settings): F1 to F5 and the voice mode. From 0.2.3 the page opens with an address that works once each time you open it from the menu. If a reload does not open it, open it from the menu again
-- **도움말** (Help): opens this guide and the page for reporting a problem or a suggestion (from 0.2.3)
+- **도움말** (Help): opens this guide and the page for reporting a problem or a suggestion (from 0.2.3). **진단 파일 만들기** (Make a diagnostic file) writes the file to attach to a report on the Desktop and shows it in Finder (from 0.2.4, [section 14](#14-support))
 - **deckhand 다시 시작** (Restart deckhand)
 - **deckhand 끝내기** (Quit deckhand): off for now; it starts again at the next login ([section 12](#12-turning-it-off-and-removing-it))
 
@@ -226,14 +232,14 @@ brew untap zemyblue/tap                  # (optional) drops this tap from Homebr
 | A session is missing from the list | Run `deckhand doctor` to check the cmux connection |
 | One key or LED does not work | Menu bar **키패드 → 자가 진단 시작** (Keypad → Start self-test), or hold S1 and S5 together for 2 seconds. It checks every key, the knob, the LEDs and the screen. The same two keys leave it |
 | The voice key does nothing | First check that `/voice` works in Claude Code |
-| Something not listed here | Run `deckhand report` and attach the file it makes to [Support](#14-support) |
+| Something not listed here | Make a file with **도움말 → 진단 파일 만들기** (Help → Make a diagnostic file) in the menu bar, or `deckhand report`, and attach it to [Support](#14-support) |
 
 ## 14. Support
 
 Please report problems and suggestions in this repository's [Issues](https://github.com/zemyblue/deckhand-guide/issues). Include the output of `deckhand --version` and what the keypad's screen shows.
 
-`deckhand report` writes a file to attach to your report, on the Desktop, named `deckhand-report-…`.
+**도움말 → 진단 파일 만들기** (Help → Make a diagnostic file) in the menu bar, or `deckhand report`, writes a file to attach to your report, on the Desktop, named `deckhand-report-…`.
 
-- It holds the versions, the `deckhand doctor` checks and the last 400 lines of the service log.
+- It holds the versions, the `deckhand doctor` checks and the last 400 lines of the service log. From 0.2.4 it also counts Claude sessions by permission mode, the requests waiting in the cmux Feed, and how fast cmux answers (counts and times only).
 - Session names, typed text, the home folder and the account name are hidden.
 - Nothing is sent anywhere. Open the file, read it, and attach it yourself.

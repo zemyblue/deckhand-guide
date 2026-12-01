@@ -59,4 +59,4 @@ body:
     id: report
     attributes:
       label: Report file / 신고용 파일
-      description: "Run `deckhand report` (0.1.8b2 or later) and drag the file from the Desktop here. Names and typed text are hidden in it; read it before attaching. / `deckhand report`(0.1.8b2 이상)를 실행하고 데스크탑에 생긴 파일을 여기에 끌어다 놓습니다. 이름과 입력한 글은 가려져 있습니다. 붙이기 전에 읽어 보세요."
+      description: "Use Help → Make a diagnostic file in the menu bar (0.2.4 or later) or run `deckhand report`, and drag the file from the Desktop here. Names and typed text are hidden in it; read it before attaching. / 메뉴 막대의 도움말 → 진단 파일 만들기(0.2.4 이상)나 `deckhand report`로 만든 파일을 데스크탑에서 여기에 끌어다 놓습니다. 이름과 입력한 글은 가려져 있습니다. 붙이기 전에 읽어 보세요."
