@@ -2,7 +2,7 @@
 
 **English** · [한국어](ko/README.md)
 
-Deckhand is a USB keypad for picking between several Claude Code sessions running in cmux, answering their questions, and giving instructions by voice.
+Deckhand is a USB keypad for picking between several Claude Code sessions running in cmux or Herdr, answering their questions, and giving instructions by voice.
 
 ![Deckhand keypad](images/deckhand.png?v=2)
 
@@ -27,7 +27,7 @@ Deckhand is a USB keypad for picking between several Claude Code sessions runnin
 
 - A Mac running macOS
 - [Homebrew](https://brew.sh)
-- cmux, with Claude Code running inside it
+- One terminal app, cmux or Herdr (the desktop app, from 0.3.0), with Claude Code running inside it
 - A USB-C cable that carries data (a charge-only cable does not work)
 
 ## 2. Install
@@ -40,7 +40,8 @@ deckhand doctor     # checks the install
 deckhand setup      # start at login
 ```
 
-- `deckhand setup` shows what it will change and asks first. It changes two things: it switches cmux's access mode to `automation` (one line in `~/.config/cmux/cmux.json`) and adds a login item.
+- `deckhand setup` shows what it will change and asks first. It changes two things: it switches cmux's access mode to `automation` (one line in `~/.config/cmux/cmux.json`) and adds a login item. If you choose Herdr it leaves the cmux settings alone.
+- **Choosing cmux or Herdr** (from 0.3.0): deckhand works with one of them at a time; cmux is the default. If both are installed, `deckhand setup` asks which one to use. Later, change it from **터미널 앱 ▸** (Terminal app) in the menu bar or the **터미널 앱** box at the top of Settings. Deckhand restarts and shows that app's sessions a few seconds later.
 - To undo it, run `deckhand uninstall`. Removing everything is in [section 12](#12-turning-it-off-and-removing-it).
 - To look around without a keypad, run `deckhand simulate --web --demo`. It uses made-up sessions and does not touch cmux. From 0.2.3, open it with the address the terminal prints (the one ending in `?token=…`).
 
@@ -87,7 +88,7 @@ The session keys carry no numbers: turning the knob changes which sessions they 
 
 **Waiting view**: a long press of the knob in page mode shows only the sessions that need an answer, longest waiting first. A long press again, or a press of the knob, returns to the full list.
 
-**Text scroll mode**: press the knob to show the selected session on its own; turning the knob scrolls its conversation in cmux. Press the knob again to go back to the page mode. The reject key does not leave this mode (it sends Esc to that session).
+**Text scroll mode**: press the knob to show the selected session on its own; turning the knob scrolls its conversation (one line per click in Herdr). Press the knob again to go back to the page mode. The reject key does not leave this mode (it sends Esc to that session).
 
 **Answer screen**: appears by itself when Claude asks you to choose ([section 7](#7-answering-claudes-questions)).
 
@@ -126,6 +127,7 @@ When Claude asks a question, wants a plan approved, or asks for permission, that
 
 - You can answer without going to the session; you may be looking at another window.
 - If you answer in the terminal instead, the keypad's answer screen closes by itself within a few seconds.
+- The answer screen starts on the choice the terminal cursor is on, with the choices already ticked there (from 0.3.0, Herdr; the keypad firmware must be 0.3.0 too).
 - Picking the last choice, "Type something", lets you write the answer by voice or keyboard and send it with Enter.
 
 ## 8. F1 to F5
@@ -157,7 +159,8 @@ To change them, open **환경설정…** (Settings) from the deckhand icon in th
 
 While the Mac app runs, a deckhand icon sits in the menu bar.
 
-- Status: keypad connection, cmux connection, how many sessions need an answer
+- Status: keypad connection, terminal app (cmux or Herdr) connection, how many sessions need an answer
+- **터미널 앱 ▸** (Terminal app): choose cmux or Herdr. Press **바꾸기** (Switch) in the confirmation and deckhand restarts (from 0.3.0)
 - **키패드** (Keypad): firmware version, update keypad firmware, self-test, time until sleep, LED brightness, LED breathing effect
 - **Mac 앱** (Mac app): version, check for a new version, update
 - **환경설정…** (Settings): F1 to F5 and the voice mode. From 0.2.3 the page opens with an address that works once each time you open it from the menu. If a reload does not open it, open it from the menu again
@@ -227,9 +230,9 @@ brew untap zemyblue/tap                  # (optional) drops this tap from Homebr
 |---|---|
 | All LEDs breathe amber and the keys do nothing | The Mac app is not connected. Run `brew services restart zemyblue/tap/deckhand`. If that does not help, unplug and replug both ends of the cable, then try another cable and another USB port |
 | The install guide shows although the app is installed | The Mac app is not running. If you quit it from the menu, run `deckhand start`; if it was never set up, run `deckhand setup` |
-| The screen says `waiting for cmux` | Start cmux |
+| The screen says `waiting for cmux` (or Herdr) | Start the terminal app you chose. To use the other one, switch it from **터미널 앱 ▸** in the menu bar |
 | An orange triangle (⚠) at the right end of the title bar | The keypad's firmware and the Mac app's differ. Update the firmware from the menu bar. If the triangle stays, the Mac app is the older one: update as in [section 11](#11-updating) (up to 0.2.2b1 these read `FW^` and `APP^`) |
-| A session is missing from the list | Run `deckhand doctor` to check the cmux connection |
+| A session is missing from the list | Run `deckhand doctor` to check the terminal app connection, and check that **터미널 앱 ▸** in the menu bar shows the app you use |
 | One key or LED does not work | Menu bar **키패드 → 자가 진단 시작** (Keypad → Start self-test), or hold S1 and S5 together for 2 seconds. It checks every key, the knob, the LEDs and the screen. The same two keys leave it |
 | The voice key does nothing | First check that `/voice` works in Claude Code |
 | Something not listed here | Make a file with **도움말 → 진단 파일 만들기** (Help → Make a diagnostic file) in the menu bar, or `deckhand report`, and attach it to [Support](#14-support) |
