@@ -2,7 +2,7 @@
 
 **English** · [한국어](ko/README.md)
 
-Deckhand is a USB keypad for picking between several Claude Code sessions running in cmux, Herdr or Orca, answering their questions, and giving instructions by voice.
+Deckhand is a keypad for picking between several Claude Code sessions running in cmux, Herdr or Orca, answering their questions, and giving instructions by voice. There is a keypad that plugs in over USB and, from 0.5.0, a [wireless keypad](#15-wireless-keypad) that connects over Bluetooth.
 
 ![Deckhand keypad](images/deckhand.png?v=2)
 
@@ -22,6 +22,7 @@ Deckhand is a USB keypad for picking between several Claude Code sessions runnin
 12. [Turning it off and removing it](#12-turning-it-off-and-removing-it)
 13. [Troubleshooting](#13-troubleshooting)
 14. [Support](#14-support)
+15. [Wireless keypad](#15-wireless-keypad)
 
 ## 1. What you need
 
@@ -47,7 +48,7 @@ deckhand setup      # start at login
 
 ## 3. First connection
 
-Plug the keypad in over USB.
+Plug the keypad in over USB. To use the wireless keypad without a cable, see [section 15](#15-wireless-keypad).
 
 - **If the Mac app does not answer**, the keypad shows an install guide and a QR code after 10 seconds. On that screen **S1 is English and S2 is Korean**. Install as in section 2; a few seconds after `deckhand setup` finishes, the screen changes to the session list.
 - **If the Mac app is running**, the session list appears right away.
@@ -75,6 +76,8 @@ The Mac app's menus and messages are in Korean for now; this guide gives the Kor
 | Press the knob | Page mode ↔ text scroll mode | Page mode: show only the sessions that need an answer. Text scroll mode: jump to the bottom |
 
 The session keys carry no numbers: turning the knob changes which sessions they point at (1 to 5, 6 to 10, and so on). The left key is the first line of the screen.
+
+The wireless keypad also has a 5-way switch, and its knob works differently by default ([section 15](#15-wireless-keypad)).
 
 ## 5. Screen
 
@@ -121,7 +124,7 @@ The five LEDs above the session keys show the state of the five sessions on the 
 
 - All LEDs breathing amber: the Mac app is not connected.
 - While the install guide is on the screen, a soft rainbow drifts slowly.
-- After 10 minutes without input the LEDs and the screen go dark. Any key wakes it; that first press does nothing else.
+- After 10 minutes without input the LEDs and the screen go dark. Any key wakes it; that first press does nothing else. From 0.5.0 Enter and Voice act on the first press too, unless the selected session has a question for you; then it only wakes the screen.
 
 ## 7. Answering Claude's questions
 
@@ -205,7 +208,7 @@ brew upgrade zemyblue/tap/deckhand
 brew services restart zemyblue/tap/deckhand
 ```
 
-Then, if the keypad's title bar shows an orange warning triangle (⚠), choose **키패드 → 키패드 펌웨어 올리기** in the menu bar, or run `deckhand flash` in a terminal. There is no need to unplug the cable or open the case.
+Then, if the keypad's title bar shows an orange warning triangle (⚠), choose **키패드 → 키패드 펌웨어 올리기** in the menu bar, or run `deckhand flash` in a terminal (USB keypad only; for the wireless one see [section 15](#15-wireless-keypad)). There is no need to unplug the cable or open the case.
 
 To see which firmware the keypad has, long-press the knob in page mode (the waiting view): the version is on the screen.
 
@@ -260,3 +263,95 @@ Please report problems and suggestions in this repository's [Issues](https://git
 - It holds the versions, the `deckhand doctor` checks and the last 400 lines of the service log. From 0.2.4 it also counts Claude sessions by permission mode, the requests waiting in the cmux Feed, and how fast cmux answers (counts and times only).
 - Session names, typed text, the home folder and the account name are hidden.
 - Nothing is sent anywhere. Open the file, read it, and attach it yourself.
+
+## 15. Wireless keypad
+
+From 0.5.0 deckhand also works with a wireless keypad that connects over Bluetooth. The session keys, F1 to F5, Approve, Reject, Voice and Enter are the same as on the USB keypad; this section covers only what differs. Both the Mac app and the keypad firmware must be 0.5.0.
+
+### Power and charging
+
+- Slide the power switch at the back to the **left**, seen from the side with the keys, to turn it on.
+- A USB-C cable charges it. While the cable is in, the keypad is on whatever the switch says.
+- The battery at the top right of the screen shows how much is left (%). A yellow bolt beside it means charging; it turns red at 15% or less. The number is estimated from the voltage.
+- On battery, the screen and the LEDs run at half brightness.
+
+### Connecting to a Mac over Bluetooth
+
+With a USB cable there is nothing to set up. To use it without the cable, connect it once.
+
+1. Install the Mac app as in [section 2](#2-install).
+2. Turn the keypad on. If it has never been connected, a blue light moves from side to side along the lower LEDs while it waits for a Mac. If it has been connected to another Mac, **hold the centre of the 5-way switch** to open the device menu and choose **+ 새 기기 연결** (Connect a new device). It waits for 3 minutes.
+3. On the Mac, open **System Settings → Bluetooth**, press **Connect** next to `deckhand`, and press **Connect** again if a window asks. In 0.5.0 the keypad's screen adds a number (`deckhand 1`), but the Mac lists it as `deckhand`.
+4. Within a minute macOS asks whether to allow Bluetooth. Press **Allow**. The Mac app runs on Homebrew's Python, so the window may show a name other than deckhand.
+5. When the session list appears on the keypad, you are done. From then on it connects by itself when you turn it on.
+
+Until you allow Bluetooth the Mac app cannot talk to the keypad. The menu bar says so while it waits.
+
+### 5-way switch and knob
+
+| Input | Session list | Answer screen |
+|---|---|---|
+| ▲ ▼ | Select the session above / below | Move between choices |
+| ◀ ▶ | Previous / next five sessions | Previous / next question |
+| Centre | Enter | Pick the choice |
+| Hold the centre | Device menu | Device menu |
+| Hold ▶ | Switch to the next computer | Switch to the next computer |
+| Turn the knob | Scroll the selected session's text | |
+| Press the knob | Jump to the bottom of the text | |
+| Hold the knob | Waiting view | |
+
+- You can change this in **환경설정…** (Settings). Set **조이스틱** (Joystick) to "화살표 키" (Arrow keys) to send arrows to the selected session. Set **노브** (Knob) to "세션 범위와 스크롤을 눌러서 바꾸기" (Press to switch between session range and scrolling) to make it work as on the USB keypad.
+- **다음 기기로 바꾸기** (Switch to the next device) sets which key changes computers.
+
+### Several computers
+
+The keypad remembers up to 10 computers and is connected to one at a time. Hold the centre of the 5-way switch to open the device menu (its text is in Korean for now).
+
+| Input | What it does |
+|---|---|
+| ▲ ▼ | Move to a computer or to **+ 새 기기 연결** (Connect a new device) |
+| Centre | Connect to that computer. On **+ 새 기기 연결**: start waiting |
+| ▶ | Forget that computer (it asks once more) |
+| ◀ | Close, or cancel |
+
+To connect a forgotten computer again, also remove `deckhand` in **System Settings → Bluetooth** on that Mac, then connect from the start.
+
+### Lower LEDs
+
+The five upper LEDs show the sessions' states as in [section 6](#6-led-colours). The strip of lower LEDs shows what the keypad as a whole is doing.
+
+| Light | Meaning |
+|---|---|
+| Both ends blinking red | Battery low: charge it |
+| Blue moving from side to side | Waiting for a new computer |
+| Blue spreading from the middle | Connected |
+| Blue filling from the left | Receiving firmware |
+| Green for a moment | How full the battery is, when the cable goes in or out (red at 15% or less) |
+| Pink | Recording your voice |
+| Green filling up, then fading | A session finished |
+| Red blinking softly | A session needs your answer |
+| Orange spots moving over a dim session colour | The selected session's colour, and how many sessions are working (up to 3 spots) |
+| Yellow at the right end | 90% or more of your Claude usage is gone |
+
+On battery only short signals show, to save power: the red for a waiting session blinks three times and goes out, and the selected session's colour is not shown.
+
+### Updating the firmware
+
+Choose **키패드 → 키패드 펌웨어 올리기** (Keypad → Update keypad firmware) in the menu bar. It takes about 2 minutes over Bluetooth and about 1 minute over a USB cable, and the keypad restarts once at the end.
+
+- On battery with less than 20% left it does not start. Plug in the cable and try again.
+- `deckhand flash` in a terminal does not work for the wireless keypad.
+- If the new firmware cannot connect to the Mac app, the keypad goes back to the previous one by itself.
+
+### Together with a USB keypad
+
+You can leave a USB keypad plugged in and use the wireless one over Bluetooth at the same time. Both show the same session list. While both are connected, though, a firmware update goes to the **keypad on USB**. To update the wireless one, unplug the USB keypad for a moment.
+
+### If it does not work
+
+| What you see | What to try |
+|---|---|
+| `deckhand` is not in the Mac's Bluetooth list | Check that a blue light moves from side to side along the lower LEDs. If not, choose **+ 새 기기 연결** in the device menu again |
+| It is listed but does not connect | Remove `deckhand` on the Mac, forget that computer in the keypad's device menu, and connect again. If that does not help, restart the Mac |
+| Connected on the Mac, but no session list | Read the message in the menu bar. If Bluetooth was not allowed, turn on python in **System Settings → Privacy & Security → Bluetooth**. After connecting for the first time, wait about a minute |
+| It does not turn on | Plug in the cable to charge it. With the cable in, it should turn on whatever the switch says |
